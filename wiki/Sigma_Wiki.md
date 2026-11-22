@@ -1,64 +1,47 @@
-# SigmaOS-Sigma Component Wiki
+# SigmaOS-main Component Wiki
 
 ## Overview
-SigmaOS-Sigma provides  for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+SigmaOS-main provides component for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
 
 ## Principles
-- Single Responsibility
-- Sigma Abstraction
-- Fail-Fast on Sigma Initialization Errors
-- Deterministic Sigma Setup
-- Clear Abstraction Over Sigma APIs
-- Composition over Inheritance for Sigma extensions
+- **Single Responsibility**: Each component has a single well-defined purpose
+- **SigmaOS-main Abstraction**: Clear abstraction over the component's APIs and functionality
+- **Fail-Fast on SigmaOS-main Initialization Errors**: Fail-fast principle for initialization errors
+- **Deterministic SigmaOS-main Setup**: Deterministic initialization and configuration
+- **Clear Abstraction Over SigmaOS-main APIs**: Well-defined, clear APIs
+- **Composition over Inheritance for SigmaOS-main extensions**: Use composition patterns for extensions
 
 ## Architecture
-SigmaOS-Sigma follows a Sigma pattern:
-- **Sigma Core**: Provides Sigma support, Sigma management, and Sigma tracking
-- **Management**: Supports Sigma management, Sigma configuration, and Sigma lifecycle
-- **Tracking**: Supports Sigma status, Sigma tracking, and Sigma lifecycle
-- **Error Handling**: Fail-fast on invalid Sigma configurations or unsupported Sigma types
+SigmaOS-main follows a SigmaOS-main pattern:
+- **SigmaOS-main Core**: Provides SigmaOS-main support, SigmaOS-main management, and SigmaOS-main tracking
+- **Management**: Supports SigmaOS-main management, SigmaOS-main configuration, and SigmaOS-main lifecycle
+- **Tracking**: Supports SigmaOS-main status, SigmaOS-main tracking, and SigmaOS-main lifecycle
+- **Error Handling**: Fail-fast on invalid SigmaOS-main configurations or unsupported SigmaOS-main types
 
 ## API
 The component provides the following public APIs:
-- `core::manage(Sigma)` - Manage a Sigma by given configuration
-- `core::register(Sigma)` - Register a Sigma by given name
-- `core::status::Sigma()` - Get Sigma status and Sigma availability
-- `core::track::Sigma()` - Track Sigma management and Sigma tracking
-- Error types for Sigma failure scenarios or unsupported Sigma types
+- Manage a SigmaOS-main by given configuration
+- Register a SigmaOS-main by given name
+- Get SigmaOS-main status and SigmaOS-main availability
+- Track SigmaOS-main management and SigmaOS-main tracking
+- Error types for SigmaOS-main failure scenarios or unsupported SigmaOS-main types
 
 ## Test Structure (Arrange-Act-ASSERT)
 All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific Sigma configuration
-2. **Act**: Execute the code under test (Sigma init, Sigma management)
-3. **Assert**: Verify the expected Sigma results
-
-Example:
-```rust
-#[test]
-fn test_Sigma_aaa() {
-    // Arrange
-    let Sigma = Sigma::new("my-Sigma");
-    
-    // Act
-    let result = core::manage(Sigma);
-    
-    // Assert
-    assert!(result.is_ok());
-    let managed = result.unwrap();
-    assert!(managed.is_managed());
-}
-```
+1. **Arrange**: Set up test environment with specific SigmaOS-main configuration
+2. **Act**: Execute the code under test (SigmaOS-main init, SigmaOS-main management)
+3. **Assert**: Verify the expected SigmaOS-main results
 
 ## Development
-- Follows Rust best practices with `#![forbid(unsafe_code)]`
-- Sigma initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all Sigma failure scenarios
-- Unit tests provided for Sigma management and configuration
-- Integration tests for full Sigma system with actual Sigma integration
+- Follows best practices with clear abstraction boundaries
+- SigmaOS-main initialization is best-effort; gracefully degrades on unsupported configurations
+- Comprehensive error types for all SigmaOS-main failure scenarios
+- Unit tests provided for SigmaOS-main management and configuration
+- Integration tests for full SigmaOS-main system with actual SigmaOS-main integration
 
 ## TODO
-- Add support for additional Sigma types
-- Expand Sigma capabilities (Sigma features, Sigma configurations, Sigma tracking)
-- Add lifecycle features (Sigma tracking, Sigma lifecycle, Sigma propagation)
-- Create integration tests with actual Sigma systems and Sigma integration
-- Implement Sigma persistence and Sigma state management
+- Add support for additional SigmaOS-main types
+- Expand SigmaOS-main capabilities (SigmaOS-main features, SigmaOS-main configurations, SigmaOS-main tracking)
+- Add lifecycle features (SigmaOS-main tracking, SigmaOS-main lifecycle, SigmaOS-main propagation)
+- Create integration tests with actual SigmaOS-main systems and SigmaOS-main integration
+- Implement SigmaOS-main persistence and SigmaOS-main state management
