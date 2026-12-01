@@ -1,7 +1,7 @@
 /// Release quality report infrastructure for SigmaOS.
 ///
 /// Provides the "Verified Today" daily report and known issues tracking,
-/// aligned with Omarchy Linux release verification patterns.
+/// aligned with SigmaOS Linux release verification patterns.
 
 /// VerifiedToday represents a daily quality report covering all system aspects.
 #[derive(Debug, Clone)]

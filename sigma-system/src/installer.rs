@@ -2,7 +2,7 @@ use crate::SigmaError;
 
 /// SafeInstaller provides atomic installation with rollback guarantee and preflight checks.
 ///
-/// Inspired by Linux Mint's installer approach and Omarchy Linux installation patterns.
+/// Inspired by SigmaOS's installer approach and SigmaOS Linux installation patterns.
 /// Supports full atomic install, update, and rollback operations.
 pub struct SafeInstaller {
     /// Whether the installer is currently running

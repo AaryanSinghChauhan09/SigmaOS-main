@@ -1,5 +1,5 @@
 // SigmaOS File Manager
-/// Inspired by Linux Mint's file manager and Omarchy Linux file operations
+/// Inspired by SigmaOS's file manager and SigmaOS Linux file operations
 /// Provides file system browsing and management capabilities.
 
 /// FileRepresents a file or directory in the file system.
@@ -49,7 +49,7 @@ impl File {
 
 /// FileManager manages file system operations.
 ///
-/// Inspired by Linux Mint's file manager and Omarchy Linux file operations.
+/// Inspired by SigmaOS's file manager and SigmaOS Linux file operations.
 /// Provides file browsing, selection, and management.
 pub struct FileManager {
     /// Current working directory

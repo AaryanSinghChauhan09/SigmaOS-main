@@ -1,5 +1,5 @@
 // SigmaOS Display Management
-/// Inspired by Linux Mint and Omarchy Linux
+/// Inspired by SigmaOS and SigmaOS Linux
 /// Handles display configuration and output management.
 
 /// DisplayMode represents the current display resolution and refresh rate.
@@ -29,17 +29,17 @@ impl DisplayMode {
 /// SystemPersona represents a desktop environment persona/sovereign.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SystemPersona {
-    SovereignOmarchy,
-    LinuxMintClassic,
-    ArchMinimal,
+    SovereignSigmaOS,
+    SigmaOSClassic,
+    SigmaOSMinimal,
 }
 
 impl SystemPersona {
     pub fn label(&self) -> &'static str {
         match self {
-            Self::SovereignOmarchy => "Omarchy Linux Sovereign",
-            Self::LinuxMintClassic => "Linux Mint Cinnamon Classic",
-            Self::ArchMinimal => "Arch Linux Minimalist",
+            Self::SovereignSigmaOS => "SigmaOS Sovereign",
+            Self::SigmaOSClassic => "SigmaOS Classic",
+            Self::SigmaOSMinimal => "SigmaOS Minimal",
         }
     }
 }
@@ -94,7 +94,7 @@ impl Application {
     }
 }
 
-/// MainMenu represents the desktop main menu (Start menu), inspired by Linux Mint's menu.
+/// MainMenu represents the desktop main menu (Start menu), inspired by SigmaOS's menu.
 #[derive(Debug, Clone)]
 pub struct MainMenu {
     /// Available categories with their applications
@@ -195,7 +195,7 @@ impl MainMenu {
 
 /// LoginFlow represents the user authentication and session management flow.
 ///
-/// Inspired by Linux Mint's login screen and Omarchy Linux's session management.
+/// Inspired by SigmaOS's login screen and SigmaOS Linux's session management.
 /// Supports authentication, lockout protection, and session persistence.
 pub struct LoginFlow {
     /// Whether the user is authenticated
@@ -218,7 +218,7 @@ impl Default for LoginFlow {
     fn default() -> Self {
         Self {
             authenticated: false,
-            session: SystemPersona::SovereignOmarchy,
+            session: SystemPersona::SovereignSigmaOS,
             failed_attempts: 0,
             max_attempts: 3,
             locked: false,
@@ -258,7 +258,7 @@ impl LoginFlow {
         // Simple authentication check (in real system, verify against user database)
         if username == "user" && password == "password" {
             self.authenticated = true;
-            self.session = SystemPersona::SovereignOmarchy;
+            self.session = SystemPersona::SovereignSigmaOS;
             self.failed_attempts = 0;
             self.locked = false;
             self.last_failed_at = None;
@@ -293,7 +293,7 @@ impl LoginFlow {
     /// Reset the login flow (e.g., after reboot or session reset).
     pub fn reset(&mut self) {
         self.authenticated = false;
-        self.session = SystemPersona::SovereignOmarchy;
+        self.session = SystemPersona::SovereignSigmaOS;
         self.failed_attempts = 0;
         self.locked = false;
         self.last_failed_at = None;
@@ -322,7 +322,7 @@ impl LoginFlow {
 
 /// DesktopLauncher launches applications and manages the desktop session.
 ///
-/// Inspired by Linux Mint's desktop launchers and Omarchy Linux's application framework.
+/// Inspired by SigmaOS's desktop launchers and SigmaOS Linux's application framework.
 pub struct DesktopLauncher {
     /// Whether the user is logged in
     logged_in: bool,
@@ -342,7 +342,7 @@ impl Default for DesktopLauncher {
     fn default() -> Self {
         Self {
             logged_in: false,
-            session: SystemPersona::SovereignOmarchy,
+            session: SystemPersona::SovereignSigmaOS,
             main_menu: MainMenu::new(),
             display_mode: DisplayMode::R1920x1080,
             initialized: false,

@@ -1,5 +1,5 @@
 // SigmaOS Terminal
-/// Inspired by Linux Mint's terminal and Omarchy Linux console
+/// Inspired by SigmaOS's terminal and SigmaOS Linux console
 /// Provides terminal/shell interaction capabilities.
 
 /// TerminalMode represents the current terminal operating mode.
@@ -23,7 +23,7 @@ impl TerminalMode {
 /// Terminal represents a terminal/shell interface.
 ///
 /// Provides basic terminal input/output capabilities and mode management.
-/// Inspired by Linux Mint's terminal and Omarchy Linux console.
+/// Inspired by SigmaOS's terminal and SigmaOS Linux console.
 pub struct Terminal {
     /// Current terminal mode
     mode: TerminalMode,

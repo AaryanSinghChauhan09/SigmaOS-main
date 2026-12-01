@@ -1,21 +1,21 @@
 //! Persona Management Module
-//! Inspired by Omarchy Linux and Linux Mint
+//! Inspired by SigmaOS Linux and SigmaOS
 //! Enables sovereign desktop personas and overlay environments.
 
 /// SystemPersona represents a desktop environment persona/sovereign.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SystemPersona {
-    SovereignOmarchy,
-    LinuxMintClassic,
-    ArchMinimal,
+    SovereignSigmaOS,
+    SigmaOSClassic,
+    SigmaOSMinimal,
 }
 
 impl SystemPersona {
     pub fn label(&self) -> &'static str {
         match self {
-            Self::SovereignOmarchy => "Omarchy Linux Sovereign",
-            Self::LinuxMintClassic => "Linux Mint Cinnamon Classic",
-            Self::ArchMinimal => "Arch Linux Minimalist",
+            Self::SovereignSigmaOS => "SigmaOS Sovereign",
+            Self::SigmaOSClassic => "SigmaOS Classic",
+            Self::SigmaOSMinimal => "SigmaOS Minimal",
         }
     }
 }
@@ -28,7 +28,7 @@ pub struct PersonaManager {
 impl Default for PersonaManager {
     fn default() -> Self {
         Self {
-            current: SystemPersona::SovereignOmarchy,
+            current: SystemPersona::SovereignSigmaOS,
         }
     }
 }

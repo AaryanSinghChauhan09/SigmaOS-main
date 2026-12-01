@@ -1,6 +1,6 @@
 /// Security module for SigmaOS, providing threat model, capability matrix, and denial tests.
 ///
-/// Inspired by Omarchy Linux security patterns and Linux Mint security principles.
+/// Inspired by SigmaOS Linux security patterns and SigmaOS security principles.
 /// Provides process/package capability enforcement and security boundary testing.
 
 /// ThreatModel documents the security threat landscape for SigmaOS,

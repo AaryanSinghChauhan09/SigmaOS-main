@@ -1,5 +1,5 @@
 //! SigmaOS Kernel Core
-//! Inspired by Linux Mint and Omarchy Linux
+//! Inspired by SigmaOS and SigmaOS Linux
 //! Provides fundamental kernel services and abstractions.
 
 /// KernelMode represents the current kernel operating mode.
@@ -74,7 +74,7 @@ impl KernelProvider {
     /// In a real implementation, this would use CPUID instructions
     /// to detect supported features, vendor, model, etc.
     pub fn detect() -> KernelProvider {
-        // Simulated CPU detection inspired by Linux Mint and Omarchy Linux
+        // Simulated CPU detection inspired by SigmaOS and SigmaOS Linux
         let mut kprovider = Self::new(KernelMode::User);
         kprovider.cpu_info = Some("detected:x86_64".to_string());
         kprovider
@@ -86,7 +86,7 @@ impl KernelProvider {
     /// In a real implementation, this would query E820 memory map,
     /// EFIs memory tables, or other firmware-provided memory info.
     pub fn init_memory() -> Option<String> {
-        // Simulated memory initialization inspired by Linux Mint and Omarchy Linux
+        // Simulated memory initialization inspired by SigmaOS and SigmaOS Linux
         Some("memory: 512MiB".to_string())
     }
 

@@ -1,5 +1,5 @@
 // SigmaOS Hardware Drivers
-/// Inspired by Linux Mint mintdrivers and Omarchy Linux
+/// Inspired by SigmaOS sigmaos-drivers and SigmaOS Linux
 /// Provides hardware driver abstractions and implementations.
 
 /// DriverStatus represents the status of a hardware driver.
@@ -63,7 +63,7 @@ impl HardwareDriver {
 
 /// HardwareInventory detects and inventory all hardware components.
 ///
-/// Inspired by Linux Mint's hardware detection and Omarchy Linux's inventory systems.
+/// Inspired by SigmaOS's hardware detection and SigmaOS Linux's inventory systems.
 /// Returns GPU, network, storage, and input device information.
 pub struct HardwareInventory;
 
@@ -208,7 +208,7 @@ pub struct InputSpec {
 
 /// DriverManager manages hardware drivers and detection.
 ///
-/// Inspired by Linux Mint's driver manager and Omarchy Linux's driver framework.
+/// Inspired by SigmaOS's driver manager and SigmaOS Linux's driver framework.
 pub struct DriverManager {
     /// Detected hardware inventory
     hardware_inventory: HardwareInventoryResult,

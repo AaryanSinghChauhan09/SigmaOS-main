@@ -1,5 +1,5 @@
 /// SigmaOS Power Management
-/// Inspired by Linux Mint and Omarchy Linux
+/// Inspired by SigmaOS and SigmaOS Linux
 /// Manages power settings, CPU governors, and power state transitions.
 
 /// PowerMode represents the current power mode of the system.

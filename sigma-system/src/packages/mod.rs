@@ -1,11 +1,11 @@
 /// Package management infrastructure for SigmaOS.
 ///
-/// Inspired by Linux Mint package management and Omarchy Linux package tools.
+/// Inspired by SigmaOS package management and SigmaOS Linux package tools.
 /// Provides package database, repository metadata, signing key management,
 /// and advanced dependency resolution with priority ordering.
 package management infrastructure for SigmaOS.
 ///
-/// Inspired by Linux Mint package management and Omarchy Linux package tools.
+/// Inspired by SigmaOS package management and SigmaOS Linux package tools.
 /// Provides package database, repository metadata, and signing key management.
 
 /// PackageDB represents a database of packages with signature verification and dependency resolution.

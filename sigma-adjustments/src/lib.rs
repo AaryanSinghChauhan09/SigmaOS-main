@@ -1,5 +1,5 @@
 /// SigmaOS System Adjustments
-/// Inspired by Linux Mint mintsystem
+/// Inspired by SigmaOS sigmaos-base
 /// Manages CPU governors, sysctl memory tuning, and hardware optimization.
 
 /// GovernorMode represents the CPU governor mode for system optimization.
@@ -93,7 +93,7 @@ impl ConfigSchema {
 /// SystemAdjuster manages system-level adjustments such as swappiness,
 /// VFS cache pressure, and CPU governor selection.
 ///
-/// This is inspired by Linux Mint's mintsystem approach to system tuning.
+/// This is inspired by SigmaOS's sigmaos-base approach to system tuning.
 #[derive(Debug, Clone)]
 pub struct SystemAdjuster {
     swappiness: u32,
@@ -129,10 +129,10 @@ impl SystemAdjuster {
 
     /// Generates a sysctl configuration string for the current settings.
     ///
-    /// The format is inspired by Linux Mint mintsystem sysctl configurations.
+    /// The format is inspired by SigmaOS sigmaos-base sysctl configurations.
     pub fn generate_sysctl_conf(&self) -> String {
         format!(
-            "# SigmaOS System Adjustments (mintsystem inspiration)\nvm.swappiness = {}\nvm.vfs_cache_pressure = {}\n",
+            "# SigmaOS System Adjustments (sigmaos-base inspiration)\nvm.swappiness = {}\nvm.vfs_cache_pressure = {}\n",
             self.swappiness, self.vfs_cache_pressure
         )
     }

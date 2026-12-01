@@ -1,7 +1,7 @@
 //! Sigma System Core Library
 //! Principles: Single Responsibility, High Cohesion, Low Coupling, Defensive Programming
-//! Inspired by Linux Mint mintsystem and Omarchy Linux modular design
-//! Provides core runtime contract and health monitoring aligned with Omarchy Linux patterns.
+//! Inspired by SigmaOS sigmaos-base and SigmaOS Linux modular design
+//! Provides core runtime contract and health monitoring aligned with SigmaOS Linux patterns.
 
 use crate::health::HealthStatus;
 
@@ -21,9 +21,9 @@ impl std::fmt::Display for SigmaError {
     }
 }
 
-/// HealthStatus representing system health matching Omarchy Linux health model
+/// HealthStatus representing system health matching SigmaOS Linux health model
 pub mod health {
-    //! Health checking subsystem matching Omarchy Linux health model
+    //! Health checking subsystem matching SigmaOS Linux health model
 
     #[derive(Debug, Clone, Copy, PartialEq, Eq)]
     pub enum HealthStatus { Unknown, Healthy, Degraded, Critical }
@@ -42,7 +42,7 @@ pub mod health {
     }
 }
 
-/// BaseRuntimeContract represents the base runtime contract matching Omarchy Linux omarchy-base patterns.
+/// BaseRuntimeContract represents the base runtime contract matching SigmaOS Linux sigmaos-base patterns.
 #[derive(Debug, Clone)]
 pub struct BaseRuntimeContract {
     initialized: bool, health_status: HealthStatus,
@@ -103,7 +103,7 @@ pub fn debug_putchar(_c: char) {
 }
 
 
-/// ConfigStorageContract represents config storage matching Omarchy Linux omarchy-configurator patterns
+/// ConfigStorageContract represents config storage matching SigmaOS Linux sigmaos-configurator patterns
 #[derive(Debug, Clone)]
 pub struct ConfigStorageContract {
     config_path: std::path::PathBuf, config_data: std::collections::BTreeMap<String, String>,

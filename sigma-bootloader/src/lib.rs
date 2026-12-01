@@ -1,5 +1,5 @@
 // SigmaOS Bootloader Integration
-//! Inspired by Linux Mint m1n1 and Omarchy Linux
+//! Inspired by SigmaOS m1n1 and SigmaOS Linux
 //! Handles bootloader configuration and initialization.
 
 /// BootloaderType represents the type of bootloader used.

@@ -1,7 +1,7 @@
 # SigmaOS {crate_name} Wiki
 
 ## Crate Responsibility
-Display management with login flow (LoginFlow with auth + lockout), MainMenu (Start menu inspired by Linux Mint), Application launcher, DesktopLauncher, SessionChooser, DisplayProvider, DisplayMode
+Display management with login flow (LoginFlow with auth + lockout), MainMenu (Start menu inspired by SigmaOS), Application launcher, DesktopLauncher, SessionChooser, DisplayProvider, DisplayMode
 
 ## Design Principles (103 Principles)
 The following 103 design principles are embedded across all SigmaOS crates, ensuring consistency and quality:
@@ -116,9 +116,9 @@ The following 103 design principles are embedded across all SigmaOS crates, ensu
 - SigmaOS-sigma-kernel: Kernel core with boot information structures, BootInfo, FramebufferInfo, CPU/mode detection
 - SigmaOS-sigma-bootloader: Bootloader with M1n1 bootflow, boot phases, boot menu, fallback/rescue flow
 - SigmaOS-sigma-drivers: Hardware driver abstractions, QEMU virtio support (VirtioGPU/VirtioNetwork/VirtioSerial)
-- SigmaOS-sigma-display: Display management with login flow, MainMenu (Start menu inspired by Linux Mint), Application launcher, DesktopLauncher
+- SigmaOS-sigma-display: Display management with login flow, MainMenu (Start menu inspired by SigmaOS), Application launcher, DesktopLauncher
 - SigmaOS-sigma-power: Power management with PowerManager, PowerMode (Performance/Powersave/Balanced/Auto), ACPI table parsing, SleepResume (auto-suspend/auto-resume with mem state)
-- SigmaOS-sigma-persona: Persona/session management with SystemPersona (SovereignOmarchy/LinuxMintClassic/ArchMinimal), PersonaManager (save/restore lifecycle), PersonaSave (timestamped saves, delete/restore)
+- SigmaOS-sigma-persona: Persona/session management with SystemPersona (SovereignSigmaOS/SigmaOSClassic/SigmaOSMinimal), PersonaManager (save/restore lifecycle), PersonaSave (timestamped saves, delete/restore)
 - SigmaOS-sigma-adjustments: Config schema and validation (GovernorMode, SystemAdjuster, ConfigSchema with migration from v0.1/v0.2), swappiness (0-100), vfs_cache_pressure (0-200), sysctl config generation
 
 ## 9-Step Build Order
