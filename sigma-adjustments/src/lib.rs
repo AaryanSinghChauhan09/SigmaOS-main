@@ -66,7 +66,10 @@ impl ConfigSchema {
     /// Validates configuration data against the schema.
     ///
     /// Returns `Ok(())` if the config is valid, or `Err` with a description of the validation failure.
-    pub fn validate(&self, config: &std::collections::BTreeMap<String, String>) -> Result<(), String> {
+    pub fn validate(
+        &self,
+        config: &std::collections::BTreeMap<String, String>,
+    ) -> Result<(), String> {
         // Check that all required fields are present
         for (field_name, _) in &self.required_fields {
             if !config.contains_key(field_name) {
@@ -160,7 +163,10 @@ impl SystemAdjuster {
     /// * `config` - The configuration map to validate
     ///
     /// Returns `Ok(())` if valid, or `Err` with a description of the validation failure.
-    pub fn validate_config(schema: &ConfigSchema, config: &std::collections::BTreeMap<String, String>) -> Result<(), String> {
+    pub fn validate_config(
+        schema: &ConfigSchema,
+        config: &std::collections::BTreeMap<String, String>,
+    ) -> Result<(), String> {
         schema.validate(config)
     }
 
@@ -175,7 +181,10 @@ impl SystemAdjuster {
     /// * `old_config` - The configuration from the previous version
     ///
     /// Returns the migrated configuration suitable for the current schema.
-    pub fn migrate_config(old_version: &str, old_config: &std::collections::BTreeMap<String, String>) -> std::collections::BTreeMap<String, String> {
+    pub fn migrate_config(
+        old_version: &str,
+        old_config: &std::collections::BTreeMap<String, String>,
+    ) -> std::collections::BTreeMap<String, String> {
         let mut new_config = std::collections::BTreeMap::new();
 
         match old_version {

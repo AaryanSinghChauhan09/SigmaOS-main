@@ -208,8 +208,7 @@ impl DenialTests {
     /// Runs a denial test to verify that a forbidden access is denied.
     pub fn run_test(&mut self, test_name: &str, should_deny: bool) -> bool {
         let result = !should_deny; // Test passes if access is indeed denied
-        self.test_results
-            .insert(test_name.to_string(), result);
+        self.test_results.insert(test_name.to_string(), result);
         result
     }
 

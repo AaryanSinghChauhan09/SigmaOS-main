@@ -8,7 +8,9 @@ use crate::health::HealthStatus;
 /// SigmaError represents errors in the sigma-system crate.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SigmaError {
-    PrivilegeViolation, NotInitialized, InvalidConfig,
+    PrivilegeViolation,
+    NotInitialized,
+    InvalidConfig,
 }
 
 impl std::fmt::Display for SigmaError {
@@ -26,9 +28,12 @@ pub mod health {
     //! Health checking subsystem matching SigmaOS Linux health model
 
     #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-    pub enum HealthStatus { Unknown, Healthy, Degraded, Critical }
-
-
+    pub enum HealthStatus {
+        Unknown,
+        Healthy,
+        Degraded,
+        Critical,
+    }
 
     impl std::fmt::Display for HealthStatus {
         fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -45,12 +50,16 @@ pub mod health {
 /// BaseRuntimeContract represents the base runtime contract matching SigmaOS Linux sigmaos-base patterns.
 #[derive(Debug, Clone)]
 pub struct BaseRuntimeContract {
-    initialized: bool, health_status: HealthStatus,
+    initialized: bool,
+    health_status: HealthStatus,
 }
 
 impl BaseRuntimeContract {
     pub fn new() -> Self {
-        Self { initialized: false, health_status: HealthStatus::Unknown }
+        Self {
+            initialized: false,
+            health_status: HealthStatus::Unknown,
+        }
     }
 
     pub fn initialize(&mut self) -> Result<(), SigmaError> {
@@ -59,11 +68,13 @@ impl BaseRuntimeContract {
         Ok(())
     }
 
-    pub fn is_initialized(&self) -> bool { self.initialized }
-    pub fn health_status(&self) -> &HealthStatus { &self.health_status }
+    pub fn is_initialized(&self) -> bool {
+        self.initialized
+    }
+    pub fn health_status(&self) -> &HealthStatus {
+        &self.health_status
+    }
 }
-
-
 
 /// Panic handler - called on kernel panic
 pub fn panic() -> ! {
@@ -102,17 +113,20 @@ pub fn debug_putchar(_c: char) {
     // Output to serial port in real implementation
 }
 
-
 /// ConfigStorageContract represents config storage matching SigmaOS Linux sigmaos-configurator patterns
 #[derive(Debug, Clone)]
 pub struct ConfigStorageContract {
-    config_path: std::path::PathBuf, config_data: std::collections::BTreeMap<String, String>,
+    config_path: std::path::PathBuf,
+    config_data: std::collections::BTreeMap<String, String>,
 }
 
 impl ConfigStorageContract {
     pub fn new(path: std::path::PathBuf) -> Result<Self, SigmaError> {
         let data = std::collections::BTreeMap::new();
-        Ok(Self { config_path: path, config_data: data })
+        Ok(Self {
+            config_path: path,
+            config_data: data,
+        })
     }
 
     pub fn load(&mut self) -> Result<(), SigmaError> {
@@ -120,7 +134,8 @@ impl ConfigStorageContract {
             if let Ok(content) = std::fs::read_to_string(&self.config_path) {
                 for line in content.lines() {
                     if let Some((key, value)) = line.split_once('=') {
-                        self.config_data.insert(key.trim().into(), value.trim().into());
+                        self.config_data
+                            .insert(key.trim().into(), value.trim().into());
                     }
                 }
             }
@@ -128,9 +143,13 @@ impl ConfigStorageContract {
         Ok(())
     }
 
-    pub fn save(&self) -> Result<(), SigmaError> { Ok(()) }
-    pub fn get(&self, key: &str) -> Option<&String> { self.config_data.get(key) }
+    pub fn save(&self) -> Result<(), SigmaError> {
+        Ok(())
+    }
+    pub fn get(&self, key: &str) -> Option<&String> {
+        self.config_data.get(key)
+    }
 }
 
-pub mod security;
 pub mod release;
+pub mod security;

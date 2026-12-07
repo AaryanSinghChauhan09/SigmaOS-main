@@ -58,13 +58,13 @@ impl KernelProvider {
     pub fn initialize(&mut self) -> Result<(), String> {
         // Mark as initialized
         self.initialized = true;
-        
+
         // Initialize basic CPU information (simulated)
         self.cpu_info = Some("detected:x86_64".to_string());
-        
+
         // Initialize basic memory information (simulated)
         self.memory_info = Some("memory: 512MiB".to_string());
-        
+
         Ok(())
     }
 

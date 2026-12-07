@@ -407,7 +407,11 @@ impl DesktopLauncher {
     }
 
     /// Launch an application from the main menu by category and index.
-    pub fn launch_menu_application(&mut self, _category: &str, index: usize) -> Result<String, String> {
+    pub fn launch_menu_application(
+        &mut self,
+        _category: &str,
+        index: usize,
+    ) -> Result<String, String> {
         self.main_menu.launch_application(index)
     }
 

@@ -249,7 +249,10 @@ impl DriverManager {
     /// Unload a driver by name.
     pub fn unload_driver(&mut self, driver_name: &str) -> Result<(), String> {
         // Check if driver is loaded
-        let index = self.loaded_drivers.iter().position(|name| name == driver_name);
+        let index = self
+            .loaded_drivers
+            .iter()
+            .position(|name| name == driver_name);
 
         match index {
             Some(idx) => {
@@ -290,7 +293,10 @@ impl DriverManager {
     pub fn rollback_driver(&mut self, driver_name: &str) -> Result<(), String> {
         // Check if driver is loaded
         if !self.is_driver_loaded(driver_name) {
-            return Err(format!("Driver {} not loaded, nothing to rollback", driver_name));
+            return Err(format!(
+                "Driver {} not loaded, nothing to rollback",
+                driver_name
+            ));
         }
 
         // Unload the driver
