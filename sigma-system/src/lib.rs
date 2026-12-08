@@ -11,6 +11,7 @@ pub enum SigmaError {
     PrivilegeViolation,
     NotInitialized,
     InvalidConfig,
+    Io(String),
 }
 
 impl std::fmt::Display for SigmaError {
@@ -19,6 +20,7 @@ impl std::fmt::Display for SigmaError {
             SigmaError::PrivilegeViolation => write!(f, "Privilege violation"),
             SigmaError::NotInitialized => write!(f, "System not initialized"),
             SigmaError::InvalidConfig => write!(f, "Invalid configuration"),
+            SigmaError::Io(e) => write!(f, "I/O error: {e}"),
         }
     }
 }
@@ -135,21 +137,31 @@ impl ConfigStorageContract {
     }
 
     pub fn load(&mut self) -> Result<(), SigmaError> {
-        if self.config_path.exists() {
-            if let Ok(content) = std::fs::read_to_string(&self.config_path) {
+        self.config_data.clear();
+        match std::fs::read_to_string(&self.config_path) {
+            Ok(content) => {
                 for line in content.lines() {
                     if let Some((key, value)) = line.split_once('=') {
                         self.config_data
                             .insert(key.trim().into(), value.trim().into());
                     }
                 }
+                Ok(())
             }
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+            Err(e) => Err(SigmaError::Io(e.to_string())),
         }
-        Ok(())
     }
 
     pub fn save(&self) -> Result<(), SigmaError> {
-        Ok(())
+        let mut out = String::new();
+        for (key, value) in &self.config_data {
+            out.push_str(key);
+            out.push('=');
+            out.push_str(value);
+            out.push('\n');
+        }
+        std::fs::write(&self.config_path, out).map_err(|e| SigmaError::Io(e.to_string()))
     }
     pub fn get(&self, key: &str) -> Option<&String> {
         self.config_data.get(key)
@@ -158,3 +170,31 @@ impl ConfigStorageContract {
 
 pub mod release;
 pub mod security;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn config_storage_roundtrip() {
+        let dir = std::env::temp_dir();
+        let path = dir.join(format!("sigmaos-syscfg-{}.conf", std::process::id()));
+        std::fs::write(&path, "theme=dark\nscale=2\n").unwrap();
+
+        let mut cfg = ConfigStorageContract::new(path.clone()).unwrap();
+        cfg.load().unwrap();
+        assert_eq!(cfg.get("theme").map(String::as_str), Some("dark"));
+
+        cfg.save().unwrap();
+        let text = std::fs::read_to_string(&path).unwrap();
+        assert!(text.contains("theme=dark"));
+        assert!(text.contains("scale=2"));
+
+        // load() clears stale keys
+        let mut cfg2 = ConfigStorageContract::new(path.clone()).unwrap();
+        cfg2.load().unwrap();
+        std::fs::remove_file(&path).ok();
+        cfg2.load().unwrap();
+        assert!(cfg2.get("theme").is_none());
+    }
+}

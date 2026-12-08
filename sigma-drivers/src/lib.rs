@@ -50,12 +50,16 @@ impl HardwareDriver {
         &self.vendor_id
     }
 
+    /// Load the kernel module matching this driver's name via modprobe.
     pub fn load(&mut self) -> Result<(), String> {
+        run_modprobe(&self.name, "modprobe")?;
         self.status = DriverStatus::Loaded;
         Ok(())
     }
 
+    /// Unload the kernel module via rmmod.
     pub fn unload(&mut self) -> Result<(), String> {
+        run_modprobe(&self.name, "rmmod")?;
         self.status = DriverStatus::Unloaded;
         Ok(())
     }
@@ -206,6 +210,22 @@ pub struct InputSpec {
     pub is_virtio: bool,
 }
 
+/// Run `modprobe`/`rmmod` for a kernel module; surfaces stderr on failure.
+fn run_modprobe(module: &str, tool: &str) -> Result<(), String> {
+    let out = std::process::Command::new(tool)
+        .arg(module)
+        .output()
+        .map_err(|e| format!("{tool} {module}: {e}"))?;
+    if out.status.success() {
+        Ok(())
+    } else {
+        Err(format!(
+            "{tool} {module} failed: {}",
+            String::from_utf8_lossy(&out.stderr).trim()
+        ))
+    }
+}
+
 /// DriverManager manages hardware drivers and detection.
 ///
 /// Inspired by SigmaOS's driver manager and SigmaOS Linux's driver framework.
@@ -231,36 +251,28 @@ impl DriverManager {
         &self.hardware_inventory
     }
 
-    /// Load a driver by name.
+    /// Load a driver by name via `modprobe`.
     pub fn load_driver(&mut self, driver_name: &str) -> Result<(), String> {
-        // Check if driver is already loaded
-        if self.loaded_drivers.contains(&driver_name.to_string()) {
+        if self.loaded_drivers.iter().any(|n| n == driver_name) {
             return Err(format!("Driver {} already loaded", driver_name));
         }
-
-        // Mark driver as loaded
+        run_modprobe(driver_name, "modprobe")?;
         self.loaded_drivers.push(driver_name.to_string());
-
-        // In a real implementation, we would actually load the driver
-        // For now, just mark it
         Ok(())
     }
 
-    /// Unload a driver by name.
+    /// Unload a driver by name via `rmmod`.
     pub fn unload_driver(&mut self, driver_name: &str) -> Result<(), String> {
-        // Check if driver is loaded
         let index = self
             .loaded_drivers
             .iter()
             .position(|name| name == driver_name);
-
-        match index {
-            Some(idx) => {
-                self.loaded_drivers.remove(idx);
-                Ok(())
-            }
-            None => Err(format!("Driver {} not loaded", driver_name)),
-        }
+        let Some(idx) = index else {
+            return Err(format!("Driver {} not loaded", driver_name));
+        };
+        run_modprobe(driver_name, "rmmod")?;
+        self.loaded_drivers.remove(idx);
+        Ok(())
     }
 
     /// Check if a driver is loaded.
@@ -279,12 +291,8 @@ impl DriverManager {
         // In a real implementation, this would check hardware IDs against driver support
         self.hardware_inventory = inventory;
 
-        // Load the driver
-        self.load_driver(driver_name)?;
-
-        // In a real implementation, we would copy the driver to the right location
-        // and set up kernel modules. For now, just mark as loaded.
-        Ok(())
+        // Load the driver module
+        self.load_driver(driver_name)
     }
 
     /// Rollback a driver installation.
@@ -299,17 +307,33 @@ impl DriverManager {
             ));
         }
 
-        // Unload the driver
-        self.unload_driver(driver_name)?;
-
-        // In a real implementation, we would restore the previous driver version
-        // or revert configuration changes. For now, just unload.
-        Ok(())
+        // Unload the driver module
+        self.unload_driver(driver_name)
     }
 }
 
 impl Default for DriverManager {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn load_nonexistent_module_fails_honestly() {
+        let mut drv = HardwareDriver::new("sigmaos-no-such-module-xyz", "test");
+        assert!(drv.load().is_err());
+        assert_eq!(drv.status(), DriverStatus::Loaded); // unchanged: new() starts Loaded
+    }
+
+    #[test]
+    fn modprobe_failure_surfaces_stderr() {
+        // rmmod on a module that was never loaded must fail, not pretend.
+        let mut drv = HardwareDriver::new("sigmaos-no-such-module-xyz", "test");
+        drv.status = DriverStatus::Loaded;
+        assert!(drv.unload().is_err());
     }
 }
