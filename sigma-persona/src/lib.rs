@@ -1,6 +1,6 @@
-/// SigmaOS Persona Management
-/// Inspired by SigmaOS Linux and SigmaOS
-/// Enables sovereign desktop personas and overlay environments.
+//! SigmaOS Persona Management
+//! Inspired by SigmaOS Linux and SigmaOS
+//! Enables sovereign desktop personas and overlay environments.
 
 /// SystemPersona represents a desktop environment persona/sovereign.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -1,6 +1,6 @@
 // SigmaOS File Manager
-/// Inspired by SigmaOS's file manager and SigmaOS Linux file operations
-/// Provides file system browsing and management capabilities.
+//! Inspired by SigmaOS's file manager and SigmaOS Linux file operations
+//! Provides file system browsing and management capabilities.
 
 /// FileRepresents a file or directory in the file system.
 #[derive(Debug, Clone, Default)]
@@ -51,6 +51,7 @@ impl File {
 ///
 /// Inspired by SigmaOS's file manager and SigmaOS Linux file operations.
 /// Provides file browsing, selection, and management.
+#[derive(Default)]
 pub struct FileManager {
     /// Current working directory
     current_dir: File,
@@ -58,16 +59,6 @@ pub struct FileManager {
     history: Vec<File>,
     /// Whether the file manager is active
     active: bool,
-}
-
-impl Default for FileManager {
-    fn default() -> Self {
-        Self {
-            current_dir: File::default(),
-            history: Vec::new(),
-            active: false,
-        }
-    }
 }
 
 impl FileManager {

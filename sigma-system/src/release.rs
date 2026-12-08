@@ -1,10 +1,10 @@
-/// Release quality report infrastructure for SigmaOS.
-///
-/// Provides the "Verified Today" daily report and known issues tracking,
-/// aligned with SigmaOS Linux release verification patterns.
+//! Release quality report infrastructure for SigmaOS.
+//!
+//! Provides the "Verified Today" daily report and known issues tracking,
+//! aligned with SigmaOS Linux release verification patterns.
 
 /// VerifiedToday represents a daily quality report covering all system aspects.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct VerifiedToday {
     /// Whether the system booted successfully today
     booted: bool,
@@ -22,21 +22,6 @@ pub struct VerifiedToday {
     hardware: HardwareStatus,
     /// Security defaults check
     secure_defaults: SecureDefaultsStatus,
-}
-
-impl Default for VerifiedToday {
-    fn default() -> Self {
-        Self {
-            booted: false,
-            installed: false,
-            updated: false,
-            packages: PackageStatus::default(),
-            desktop: DesktopStatus::default(),
-            settings: SettingsStatus::default(),
-            hardware: HardwareStatus::default(),
-            secure_defaults: SecureDefaultsStatus::default(),
-        }
-    }
 }
 
 impl VerifiedToday {
@@ -125,9 +110,10 @@ impl VerifiedToday {
 }
 
 /// PackageStatus represents the package management verification status.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum PackageStatus {
     /// All packages up to date with valid signatures
+    #[default]
     UpToDate,
     /// Some packages need updating
     UpdatesAvailable,
@@ -135,12 +121,6 @@ pub enum PackageStatus {
     VerificationFailed,
     /// No package database available
     NoDatabase,
-}
-
-impl Default for PackageStatus {
-    fn default() -> Self {
-        Self::UpToDate
-    }
 }
 
 impl std::fmt::Display for PackageStatus {
@@ -155,20 +135,15 @@ impl std::fmt::Display for PackageStatus {
 }
 
 /// DesktopStatus represents the desktop session verification status.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum DesktopStatus {
     /// Desktop session running successfully
     Running,
     /// Desktop session failed to start
     Failed,
     /// No desktop session configured
+    #[default]
     NotConfigured,
-}
-
-impl Default for DesktopStatus {
-    fn default() -> Self {
-        Self::NotConfigured
-    }
 }
 
 impl std::fmt::Display for DesktopStatus {
@@ -182,20 +157,15 @@ impl std::fmt::Display for DesktopStatus {
 }
 
 /// SettingsStatus represents the settings migration verification status.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum SettingsStatus {
     /// Settings migrated and validated
     Migrated,
     /// Settings migration needed
     MigrationNeeded,
     /// No settings found
+    #[default]
     NoneFound,
-}
-
-impl Default for SettingsStatus {
-    fn default() -> Self {
-        Self::NoneFound
-    }
 }
 
 impl std::fmt::Display for SettingsStatus {
@@ -209,7 +179,7 @@ impl std::fmt::Display for SettingsStatus {
 }
 
 /// HardwareStatus represents the hardware validation status.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum HardwareStatus {
     /// All hardware validated and functional
     Functional,
@@ -218,13 +188,8 @@ pub enum HardwareStatus {
     /// Hardware validation failed
     Failed,
     /// No hardware detected
+    #[default]
     NoneDetected,
-}
-
-impl Default for HardwareStatus {
-    fn default() -> Self {
-        Self::NoneDetected
-    }
 }
 
 impl std::fmt::Display for HardwareStatus {
@@ -239,20 +204,15 @@ impl std::fmt::Display for HardwareStatus {
 }
 
 /// SecureDefaultsStatus represents the secure defaults verification status.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum SecureDefaultsStatus {
     /// All secure defaults verified
+    #[default]
     Verified,
     /// Some secure defaults not met
     Partial,
     /// Secure defaults verification failed
     Failed,
-}
-
-impl Default for SecureDefaultsStatus {
-    fn default() -> Self {
-        Self::Verified
-    }
 }
 
 impl std::fmt::Display for SecureDefaultsStatus {

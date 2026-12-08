@@ -1,6 +1,6 @@
-/// SigmaOS Power Management
-/// Inspired by SigmaOS and SigmaOS Linux
-/// Manages power settings, CPU governors, and power state transitions.
+//! SigmaOS Power Management
+//! Inspired by SigmaOS and SigmaOS Linux
+//! Manages power settings, CPU governors, and power state transitions.
 
 /// PowerMode represents the current power mode of the system.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -77,7 +77,7 @@ impl PowerManager {
 }
 
 /// ACPI represents ACPI power management tables interpretation.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct ACPI {
     /// Whether ACPI tables are valid
     tables_valid: bool,
@@ -85,16 +85,6 @@ pub struct ACPI {
     sleep_supported: bool,
     /// Whether resume is supported
     resume_supported: bool,
-}
-
-impl Default for ACPI {
-    fn default() -> Self {
-        Self {
-            tables_valid: false,
-            sleep_supported: false,
-            resume_supported: false,
-        }
-    }
 }
 
 impl ACPI {
@@ -106,7 +96,7 @@ impl ACPI {
     /// Parses ACPI tables from the system.
     pub fn parse_tables(&mut self, data: &[u8]) -> Result<(), String> {
         // In a real implementation, this would parse RSDP, RSDT, FACP, DSDT tables
-        if data.len() > 0 {
+        if !data.is_empty() {
             self.tables_valid = true;
         }
         Ok(())
@@ -139,7 +129,7 @@ impl ACPI {
 }
 
 /// SleepResume manages suspend/resume power state transitions.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct SleepResume {
     /// Whether auto-suspend is enabled
     auto_suspend: bool,
@@ -147,16 +137,6 @@ pub struct SleepResume {
     auto_resume: bool,
     /// Current suspend state
     suspend_state: Option<String>,
-}
-
-impl Default for SleepResume {
-    fn default() -> Self {
-        Self {
-            auto_suspend: false,
-            auto_resume: false,
-            suspend_state: None,
-        }
-    }
 }
 
 impl SleepResume {

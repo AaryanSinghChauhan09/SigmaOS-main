@@ -23,7 +23,6 @@ impl std::fmt::Display for SigmaError {
     }
 }
 
-/// HealthStatus representing system health matching SigmaOS Linux health model
 pub mod health {
     //! Health checking subsystem matching SigmaOS Linux health model
 
@@ -73,6 +72,12 @@ impl BaseRuntimeContract {
     }
     pub fn health_status(&self) -> &HealthStatus {
         &self.health_status
+    }
+}
+
+impl Default for BaseRuntimeContract {
+    fn default() -> Self {
+        Self::new()
     }
 }
 

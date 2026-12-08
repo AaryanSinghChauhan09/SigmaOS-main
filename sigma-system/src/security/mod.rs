@@ -1,7 +1,7 @@
-/// Security module for SigmaOS, providing threat model, capability matrix, and denial tests.
-///
-/// Inspired by SigmaOS Linux security patterns and SigmaOS security principles.
-/// Provides process/package capability enforcement and security boundary testing.
+//! Security module for SigmaOS, providing threat model, capability matrix, and denial tests.
+//!
+//! Inspired by SigmaOS Linux security patterns and SigmaOS security principles.
+//! Provides process/package capability enforcement and security boundary testing.
 
 /// ThreatModel documents the security threat landscape for SigmaOS,
 /// including process isolation, package capability, and access control concerns.
@@ -122,7 +122,7 @@ impl CapabilityMatrix {
     pub fn grant_process_capability(&mut self, process_id: &str, capability: &str) {
         self.process_capabilities
             .entry(process_id.to_string())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(capability.to_string());
     }
 
@@ -145,7 +145,7 @@ impl CapabilityMatrix {
     pub fn grant_package_capability(&mut self, package_name: &str, capability: &str) {
         self.package_capabilities
             .entry(package_name.to_string())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(capability.to_string());
     }
 
@@ -177,21 +177,12 @@ impl CapabilityMatrix {
 
 /// DenialTests represents fuzz tests and negative tests
 /// that prove forbidden access is denied, ensuring security boundaries are enforced.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct DenialTests {
     /// Whether denial tests are configured
     configured: bool,
     /// Test results (pass/fail)
     test_results: std::collections::BTreeMap<String, bool>,
-}
-
-impl Default for DenialTests {
-    fn default() -> Self {
-        Self {
-            configured: false,
-            test_results: std::collections::BTreeMap::new(),
-        }
-    }
 }
 
 impl DenialTests {

@@ -1,6 +1,6 @@
 // SigmaOS Hardware Drivers
-/// Inspired by SigmaOS sigmaos-drivers and SigmaOS Linux
-/// Provides hardware driver abstractions and implementations.
+//! Inspired by SigmaOS sigmaos-drivers and SigmaOS Linux
+//! Provides hardware driver abstractions and implementations.
 
 /// DriverStatus represents the status of a hardware driver.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -305,5 +305,11 @@ impl DriverManager {
         // In a real implementation, we would restore the previous driver version
         // or revert configuration changes. For now, just unload.
         Ok(())
+    }
+}
+
+impl Default for DriverManager {
+    fn default() -> Self {
+        Self::new()
     }
 }

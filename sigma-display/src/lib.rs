@@ -1,6 +1,6 @@
 // SigmaOS Display Management
-/// Inspired by SigmaOS and SigmaOS Linux
-/// Handles display configuration and output management.
+//! Inspired by SigmaOS and SigmaOS Linux
+//! Handles display configuration and output management.
 
 /// DisplayMode represents the current display resolution and refresh rate.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -125,7 +125,7 @@ impl MainMenu {
     pub fn add_application(&mut self, category: &str, application: Application) {
         self.categories
             .entry(category.to_string())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(application);
     }
 

@@ -1,6 +1,6 @@
 // SigmaOS Terminal
-/// Inspired by SigmaOS's terminal and SigmaOS Linux console
-/// Provides terminal/shell interaction capabilities.
+//! Inspired by SigmaOS's terminal and SigmaOS Linux console
+//! Provides terminal/shell interaction capabilities.
 
 /// TerminalMode represents the current terminal operating mode.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

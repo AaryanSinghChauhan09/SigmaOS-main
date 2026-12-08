@@ -1,6 +1,6 @@
-/// SigmaOS System Adjustments
-/// Inspired by SigmaOS sigmaos-base
-/// Manages CPU governors, sysctl memory tuning, and hardware optimization.
+//! SigmaOS System Adjustments
+//! Inspired by SigmaOS sigmaos-base
+//! Manages CPU governors, sysctl memory tuning, and hardware optimization.
 
 /// GovernorMode represents the CPU governor mode for system optimization.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -63,6 +63,11 @@ impl ConfigSchema {
             .insert(name.to_string(), expected_type.to_string());
     }
 
+    /// Schema version.
+    pub fn version(&self) -> &str {
+        &self.version
+    }
+
     /// Validates configuration data against the schema.
     ///
     /// Returns `Ok(())` if the config is valid, or `Err` with a description of the validation failure.
@@ -71,7 +76,7 @@ impl ConfigSchema {
         config: &std::collections::BTreeMap<String, String>,
     ) -> Result<(), String> {
         // Check that all required fields are present
-        for (field_name, _) in &self.required_fields {
+        for field_name in self.required_fields.keys() {
             if !config.contains_key(field_name) {
                 return Err(format!("Missing required field: {}", field_name));
             }
