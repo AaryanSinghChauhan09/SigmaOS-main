@@ -1,6 +1,6 @@
 ---
 name: sigmaos-main-maintenance
-description: Maintain SigmaOS-main (system): Maintain SigmaOS-main implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-main (system): Maintain SigmaOS-main implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-main Maintenance & Parity Skill
