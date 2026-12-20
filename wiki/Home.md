@@ -1,6 +1,6 @@
 # SigmaOS-main
 
-SigmaOS component: main
+SigmaOS-main is a component of the SigmaOS operating system.
 
 ## Overview
 
