@@ -1,4 +1,4 @@
-# AGENTS.md — Component
+# AGENTS.md — SigmaOS-main
 
 Machine-readable rules for AI agents working in this repository.
 
