@@ -1,5 +1,6 @@
 [component]
 name = "Sigma"
+description = "SigmaOS-main is a component of the SigmaOS operating system"
 tier = 1
 subsystem = "system"
 maturity = "alpha"
