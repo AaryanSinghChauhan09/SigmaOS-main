@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-main
 - **Description:** SigmaOS-main is a component of the SigmaOS operating system
-- **Implementation:** Rust crate — 1 source file(s), ~23 LOC
+- **Implementation:** Rust — 14 source file(s), ~2593 LOC + 1 shell script(s), ~76 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 3
-- **Last commit:** docs: sync generated status/readme from fleet state (2026-12-21)
+- **Last commit:** docs(readme): regenerate — Quick start + What's next sections (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
