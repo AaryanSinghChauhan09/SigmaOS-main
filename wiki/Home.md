@@ -4,7 +4,7 @@ SigmaOS-main is a component of the SigmaOS operating system.
 
 ## Overview
 
-`SigmaOS-main` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-main` — SigmaOS-main is a component of the SigmaOS operating system. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
