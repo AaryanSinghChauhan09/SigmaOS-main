@@ -24,5 +24,9 @@ unit_tests = true
 integration_tests = true
 deterministic = true
 
+[contract]
+provides = ["sigmaos-main"]
+depends_on = []
+
 [maturity]
 status = "implemented"
