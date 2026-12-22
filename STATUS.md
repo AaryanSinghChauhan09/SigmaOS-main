@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Top-level Rust workspace for SigmaOS runtime crates, boot, drivers, display, and feature-status tracking
+- **Description:** SigmaOS-main is a component of the SigmaOS operating system
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `Sigma` · Version `0.2.0` · Kind `os_root` · Category `System Services`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
