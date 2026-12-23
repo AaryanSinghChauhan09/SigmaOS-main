@@ -1,9 +1,9 @@
 # SigmaOS-main
 
 - **Description:** SigmaOS-main is a component of the SigmaOS operating system
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 1 source file(s), ~23 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigmaos-main`
 
 ## Quick start
