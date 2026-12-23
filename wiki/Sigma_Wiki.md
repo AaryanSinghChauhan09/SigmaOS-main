@@ -1,6 +1,6 @@
 # SigmaOS-main Component Wiki
 
-SigmaOS-main is a component of the SigmaOS operating system.
+Central connector repo for the SigmaOS component fleet — registry, hub tooling, and fleet coordination..
 
 ## Component contract
 

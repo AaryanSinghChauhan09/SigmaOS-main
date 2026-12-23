@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS-main is a component of the SigmaOS operating system
+- **Description:** Central connector repo for the SigmaOS component fleet — registry, hub tooling, and fleet coordination.
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `Sigma` · Version `0.2.0` · Kind `os_root` · Category `System Services`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

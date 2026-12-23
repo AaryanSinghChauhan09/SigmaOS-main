@@ -1,6 +1,6 @@
 [component]
 name = "Sigma"
-description = "SigmaOS-main is a component of the SigmaOS operating system"
+description = "Central connector repo for the SigmaOS component fleet — registry, hub tooling, and fleet coordination."
 tier = 1
 subsystem = "system"
 maturity = "alpha"

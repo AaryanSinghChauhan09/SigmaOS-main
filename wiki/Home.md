@@ -1,10 +1,10 @@
 # SigmaOS-main
 
-SigmaOS-main is a component of the SigmaOS operating system.
+Central connector repo for the SigmaOS component fleet — registry, hub tooling, and fleet coordination..
 
 ## Overview
 
-`SigmaOS-main` — SigmaOS-main is a component of the SigmaOS operating system. It follows the fleet-wide
+`SigmaOS-main` — Central connector repo for the SigmaOS component fleet — registry, hub tooling, and fleet coordination.. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

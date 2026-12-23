@@ -1,6 +1,6 @@
 # SigmaOS-main
 
-- **Description:** SigmaOS-main is a component of the SigmaOS operating system
+- **Description:** Central connector repo for the SigmaOS component fleet — registry, hub tooling, and fleet coordination.
 - **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 1 source file(s), ~23 non-empty LOC
 - **Tests:** inline/unit tests detected
