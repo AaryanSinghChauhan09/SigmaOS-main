@@ -1,5 +1,5 @@
 [component]
-name = "Sigma"
+name = "SigmaOS-main"
 description = "Central connector repo for the SigmaOS component fleet — registry, hub tooling, and fleet coordination."
 tier = 1
 subsystem = "system"
