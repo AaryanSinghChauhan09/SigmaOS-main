@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 14 source file(s), ~2593 LOC + 1 shell script(s), ~76 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 3
-- **Last commit:** chore(manifest): backfill language field (2026-12-23)
+- **Last commit:** chore(manifest): remove conflicting component-level maturity field (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status
